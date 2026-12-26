@@ -1,3 +1,5 @@
+**日本語** · [English](README.en.md)
+
 # 検算の実行方法
 
 [研究の全体像](../README.md) · [原稿と検算の対応](../docs/provenance.md)
@@ -60,4 +62,12 @@ python checks/run.py --compare
 python -B tools/draw_containers.py
 ~~~
 
-[生成コード](../tools/draw_containers.py) が二つの達成例の検査を実行し、同じ座標から [比較図](../figures/containers.svg) を書き出す。SVGの表示用丸めは幾何の検査に使わない。
+[生成コード](../tools/draw_containers.py) が二つの達成例の検査を実行し、同じ座標から [比較図](../figures/containers.ja.svg) を書き出す。SVGの表示用丸めは幾何の検査に使わない。
+
+## 日英のページを照合する
+
+~~~sh
+python tools/check_docs.py
+~~~
+
+[文書の検査](../tools/check_docs.py) では対応するページの有無、リポジトリ内のリンク、節ごとの言語切替、数式とその出現回数を確認する。数式中の翻訳対象のラベルは比較から除く。本文の意味や証明の妥当性は人による確認が必要である。

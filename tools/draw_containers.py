@@ -1,4 +1,4 @@
-"""Regenerate figures/containers.svg with the standard library and the two checkers.
+"""Regenerate both language versions of the figure using the two checkers.
 
 Both drawings use exactly 100 SVG units per polyhedron edge. Geometry is
 checked in the original coordinate systems before rounding for the SVG.
@@ -106,17 +106,34 @@ def draw_square():
     yield "</g>"
 
 
-def plate():
-    yield '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 698" width="1200" height="698" role="img" aria-labelledby="title desc">'
-    yield '<title id="title">Two optimal unfoldings of the unit regular icosahedron</title>'
-    yield ('<desc id="desc">Left, the net with 18 whole faces and four half faces '
-           'touches the optimal disk in four points. Right, the 42-gon reaches '
-           'opposite corners of the optimal square. The two drawings share one scale.</desc>')
+LABELS = {
+    "en": (
+        "Two optimal unfoldings of the unit regular icosahedron",
+        "Left, the net with 18 whole faces and four half faces touches the optimal "
+        "disk in four points. Right, the 42-gon reaches opposite corners of the "
+        "optimal square. The two drawings share one scale.",
+        "DISK", "SQUARE", "Cut", "Fold", "Diameter endpoints", "1 unit",
+    ),
+    "ja": (
+        "一辺1の正二十面体の二つの最適展開図",
+        "左は18面をそのまま残し、2面を二等分した展開図で、円周上の4点に接する。"
+        "右は正方形の対角の二隅に届く42角形。二つの図は同じ縮尺で描いている。",
+        "円板", "正方形", "切り口", "折り線", "直径の両端", "長さ 1",
+    ),
+}
+
+
+def plate(language):
+    title, description, circle, box, *legend = LABELS[language]
+    yield (f'<svg xmlns="http://www.w3.org/2000/svg" xml:lang="{language}" '
+           'viewBox="0 0 1200 698" width="1200" height="698" role="img" aria-labelledby="title desc">')
+    yield f'<title id="title">{title}</title>'
+    yield f'<desc id="desc">{description}</desc>'
     yield '<rect width="1200" height="698" fill="#f7f9f9"/>'
     yield f'<g fill="{CUT}" font-family="Arial, sans-serif" stroke-linejoin="round" stroke-linecap="round">'
     yield path("M600,36 V610 M45,634 H1155", "#d1dddf", 1.5)
-    for x, label, equation in [(LEFT, "DISK", "R = 5/2"),
-                               (RIGHT, "SQUARE", "S = (5 + 3√3) / (2√2)")]:
+    for x, label, equation in [(LEFT, circle, "R = 5/2"),
+                               (RIGHT, box, "S = (5 + 3√3) / (2√2)")]:
         yield (f'<text x="{x}" y="37" font-size="18" font-weight="bold" '
                f'fill="{FOLD}" letter-spacing="3" text-anchor="middle">{label}</text>')
         yield (f'<text x="{x}" y="76" text-anchor="middle" font-family="Georgia, serif" '
@@ -127,14 +144,15 @@ def plate():
     yield path("M320,666 h48", FOLD, 1.65, "6 5")
     yield endpoint("551,666")
     yield path(f"M893,659 v14 M893,666 h{UNIT} M{893+UNIT},659 v14", CUT, 2)
-    for x, text in [(168, "Cut"), (383, "Fold"), (570, "Diameter endpoints"), (1012, "1 unit")]:
+    for x, text in zip((168, 383, 570, 1012), legend, strict=True):
         yield f'<text x="{x}" y="673" font-size="21">{text}</text>'
     yield "</g></svg>"
 
 
 if __name__ == "__main__":
-    out = ROOT / "figures" / "containers.svg"
-    svg = "\n".join(plate()) + "\n"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_bytes(svg.encode("utf-8"))
-    print("Wrote", out.relative_to(ROOT).as_posix())
+    for language, name in (("en", "containers.svg"), ("ja", "containers.ja.svg")):
+        out = ROOT / "figures" / name
+        svg = "\n".join(plate(language)) + "\n"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(svg.encode("utf-8"))
+        print("Wrote", out.relative_to(ROOT).as_posix())

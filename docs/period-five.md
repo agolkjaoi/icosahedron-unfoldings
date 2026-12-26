@@ -1,6 +1,8 @@
+**日本語** · [English](period-five.en.md)
+
 # 周期が5のときの等号条件
 
-[研究の全体像](../README.md) · [改訂案の第5〜8節](../manuscripts/lower-bound.md) · [正則類の検算](../checks/independent/verify_ico_period5.py)
+[研究の全体像](../README.md) · [改訂案の第5〜8節](../manuscripts/lower-bound.md#sec-5) · [正則類の検算](../checks/independent/verify_ico_period5.py)
 
 正二十面体の展開図に関する改訂案への追補　2026年12月26日
 
