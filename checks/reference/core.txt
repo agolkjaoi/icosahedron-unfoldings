@@ -1,0 +1,18 @@
+== supplied/check_hand.py ==
+Allowed normalized fans: 48
+All 20 faces have pairwise nonadjacent opposite vertices.
+Gram matrix, rotation, tetracode and reflection residues: 324 passed
+Nonvanishing triples and coverage of both norm-21 classes: {(1, 1, 7): 324, (1, 4, 4): 162, (3, 3, 3): 162}
+D4 regular count: 648
+D5 count from double counting: 155520
+== independent/verify_ico_two_faces.py ==
+Normalized fans by number of negative faces: {0: 20, 1: 28}
+Projection: all 36 phase pairs passed; doubled first coordinate odd mod 2.
+== supplied/check_icosa_net.py ==
+PASS   circle-optimal net in axis-parallel square of side 5 sqrt(3)/2
+PASS   20 faces = 18 whole + 2 bisected | 22 pieces | 21 joins
+PASS   area 5 sqrt(3) | hexagon and disk radius 5/2 | 4 contacts
+== independent/verify_ico_diamond.py ==
+PASS: 42 vertices, 819 disjoint nonadjacent side pairs, area 5 sqrt(3), diamond containment
+PASS: 16 lattice points in square, 12 boundary leaves, 4 strictly outside polygon, none inside
+PASS: 21 reversed side pairs, 12 leaves at 300 degrees, 10 triples with identity rotation

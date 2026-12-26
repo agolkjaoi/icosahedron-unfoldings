@@ -1,0 +1,29 @@
+== independent/verify_ico_shells.py ==
+D4 equality shell: {'nonzero_coordinates': 702, 'regular': 648}
+D5 equality shell: {'nonzero_coordinates': 252720, 'regular': 155520, 'eta_zero': 15552, 'both_norm21': 155520}
+== independent/verify_ico_period5.py ==
+Regular classes mod 5: normalized 1296 full 31104
+Regular shell points: 155520
+Multiplicity -> number of classes: {5: 31104}
+All fibers are centered regular 4-simplices; squared side 75 (Q = 50).
+F_5 lines: 7776 | all doubled fibers orthogonal; opposite fibers negated.
+== supplied/check_ico_branches.py ==
+tested root directions: [1, 4, 12, 40]
+k=2  surviving prefixes with D<10: 108, 18D >= 6
+k=3  surviving prefixes with D<10: 3528, 18D >= 18
+k=4  surviving prefixes with D<10: 51840, 18D >= 54
+k=5  surviving prefixes with D<10: 0, 18D >= 180
+v=(1, 0) N= 1  surviving prefixes mod v: [0, 0, 0, 0]
+v=(1, 1) N= 3  surviving prefixes mod v: [2, 0, 0, 0]
+v=(2, 0) N= 4  surviving prefixes mod v: [3, 3, 0, 0]
+v=(1, 2) N= 7  surviving prefixes mod v: [6, 24, 0, 0]
+v=(2, 1) N= 7  surviving prefixes mod v: [6, 24, 0, 0]
+v=(3, 0) N= 9  surviving prefixes mod v: [8, 48, 72, 0]
+v=(2, 2) N=12  surviving prefixes mod v: [11, 99, 432, 0]
+v=(1, 3) N=13  surviving prefixes mod v: [12, 120, 648, 0]
+v=(3, 1) N=13  surviving prefixes mod v: [12, 120, 648, 0]
+v=(4, 0) N=16  surviving prefixes mod v: [15, 195, 1620, 0]
+v=(2, 3) N=19  surviving prefixes mod v: [18, 288, 3240, 0]
+v=(3, 2) N=19  surviving prefixes mod v: [18, 288, 3240, 0]
+v=(1, 4) N=21  surviving prefixes mod v: [20, 360, 4752, 0]
+v=(4, 1) N=21  surviving prefixes mod v: [20, 360, 4752, 0]

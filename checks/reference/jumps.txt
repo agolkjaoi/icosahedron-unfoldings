@@ -1,0 +1,46 @@
+== supplied/check_left.py ==
+PASS   circle-optimal net in axis-parallel square of side 5 sqrt(3)/2
+PASS   20 faces = 18 whole + 2 bisected | 22 pieces | 21 joins
+PASS   area 5 sqrt(3) | hexagon and disk radius 5/2 | 4 contacts
+Unmoved 18 faces connected, all four base edges match, support bounds hold.
+Rhombus partition, containment, matching and nonoverlap hold for all 0<=l<=2/9.
+At the support crossing P>2.13; old projections <2.105; new transverse projections <1.6.
+== supplied/check_mix.py ==
+M1 exclusion: 5.394844105188 > 5.390740055377
+M1 comparison rows: exact, all 12 rounding errors < 1e-8
+xi* = 1.293328591304, L23 = 4.105853638257
+M2 row 1: 4.126623267875  4.115185676916
+M2 row 2: 4.116252459075  4.130998060084
+M2 row 3: 4.116775906107  4.105853638257
+M2 row 4: 4.105853638257  4.224599482386
+PASS: M1/M2 constants, affine identities, tangency, signs, concavity and endpoints.
+== supplied/check_prune.py ==
+directions 13
+leaves 19 5 47
+PASS (2,4): 111 integer certificates; 197 tree nodes
+== supplied/check_corner.py ==
+Positive root, equal widths and limiting side length: OK
+All disk and square inequalities; active vertices: [{0, 7, 9, 41, 20, 21}, {6}, {21}, {9, 10, 18, 19, 20}, {35}]
+One straight angle at Z, 819 disjoint pairs and area 5 sqrt(3): OK
+Other lattice points in the disk, all of winding zero: 11
+21 matched edge pairs, 12 leaves, 10 regular triple cycles: OK
+Affine deformation: matching and area identities OK
+== supplied/check_first.py ==
+Early contacts, support and exact side: OK
+All disk and square inequalities; active vertices: [{0, 35, 6, 41, 20, 21}, {0}, {21}, {19, 9, 10, 18}, {35}]
+No straight angles, 819 disjoint pairs and area 5 sqrt(3): OK
+Other lattice points in the disk, all of winding zero: 11
+21 matched edge pairs, 12 leaves, 10 regular triple cycles: OK
+== supplied/check_support.py ==
+Positive root, equal widths and limiting side length: OK
+PASS support inequalities on three closed angle intervals
+== supplied/check_germ.py ==
+Positive root, equal widths and limiting side length: OK
+Matching and area for eight free parameters: 45 exact checks passed.
+Left extension slope strictly between -19.048 and -19.047.
+== supplied/check_right.py ==
+Family 1 : monotonicity, frames, area, 819 disjoint nonadjacent pairs: OK
+Family 1 : 21 matched pairs; 12 leaves; 10 triple cycles; other lattice points excluded: 12
+Family 2 : monotonicity, frames, area, 819 disjoint nonadjacent pairs: OK
+Family 2 : 21 matched pairs; 12 leaves; 10 triple cycles; other lattice points excluded: 12
+Both endpoints at switch agree; square side sqrt(13).
